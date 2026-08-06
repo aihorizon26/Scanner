@@ -1,0 +1,6 @@
+Flask
+opencv-python
+imutils
+scikit-image
+numpy
+gunicorn
