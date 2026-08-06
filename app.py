@@ -122,6 +122,23 @@ def index():
     # Show the upload form (GET request)
     return render_template('index.html', error=None)
 
+# At the top of app.py, add this import
+import os
+
+# Then in your app initialization, add these lines
+app = Flask(__name__)
+
+# Make sure templates folder exists
+if not os.path.exists('templates'):
+    os.makedirs('templates')
+    print("Created templates folder")
+
+# Check if index.html exists
+if not os.path.exists('templates/index.html'):
+    print("WARNING: index.html not found in templates folder!")
+    print(f"Current directory: {os.getcwd()}")
+    print(f"Files in current directory: {os.listdir('.')}")
+
 # Start the web application
 if __name__ == '__main__':
     app.run(debug=True)
